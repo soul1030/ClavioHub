@@ -1,0 +1,139 @@
+/* 画面鍵盤（読譜練習・自由演奏） */
+
+#keyboard {
+  padding: 11px 12px 13px;
+  border: 1px solid #454655;
+  border-radius: 17px;
+  background: linear-gradient(#30303e,#242530);
+  box-shadow: 0 8px 20px rgb(34 32 67 / 14%), inset 0 1px #ffffff08;
+}
+
+#keys {
+  position: relative;
+  display: flex;
+  background: #12121d;
+  gap: 2px;
+  border-radius: 6px;
+  padding-bottom: 1px;
+}
+
+#keys button {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background .12s,box-shadow .15s;
+  justify-content: flex-end;
+  flex-direction: column;
+  font: 600 .81rem "Segoe UI",sans-serif;
+  border-radius: 3px 3px 6px 6px;
+  position: relative;
+  padding: 0 0 13px;
+  gap: 5px;
+}
+
+#keys .white {
+  min-width: 0;
+  height: clamp(132px,18vh,195px);
+  flex: 1;
+  color: var(--dim);
+  background: linear-gradient(#dfdfea,#fafaff 15%,#fff 74%,#f4f4fa);
+  box-shadow: inset 0 -5px #cccdda,inset 0 3px 5px #0001;
+}
+
+#keys .black {
+  position: absolute;
+  top: -1px;
+  height: 61%;
+  color: white;
+  background: linear-gradient(106deg,#343441,#191923 24%,#20202a 65%,#11111a);
+  box-shadow: inset 0 -6px 0 #0b0c12,inset 0 -7px #42424d,0 3px 5px #0006;
+  transform: translateX(-50%);
+  z-index: 1;
+  border: 1px solid #10101a;
+}
+
+#keys button.middle {
+  color: var(--violet-deep);
+}
+
+.middle:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--violet);
+  border-radius: 100%;
+}
+
+#keys button:active,
+#keys button.lit {
+  background: var(--violet);
+  box-shadow: inset 0 -4px #422897;
+  color: var(--paper);
+}
+
+#keys button.middle:is(:active,.lit,.good,.bad)::before {
+  background: currentColor;
+}
+
+#keys .black.lit {
+  background: #987bff;
+}
+
+#keys button.good {
+  background: #65d9b3;
+  color: #114e43;
+  box-shadow: inset 0 -3px #479b86;
+}
+
+#keys button.bad {
+  background: #ff969f;
+  color: #681e2a;
+  box-shadow: inset 0 -3px #c9757d;
+}
+
+@media (hover: hover) {
+  #keys button.white:hover:not(.good,.bad,.lit) {
+    background: #f1ebff;
+  }
+
+  #keys button.black:hover:not(.good,.bad,.lit) {
+    background: #39354f;
+  }
+}
+
+@media (max-width: 740px) {
+  #keyboard {
+    padding: 8px;
+  }
+
+  #keys {
+    gap: 1.3px;
+  }
+
+  #keys .white {
+    height: 132px;
+  }
+}
+
+@media (max-width: 580px) {
+  #keyboard {
+    border-radius: 12px;
+    padding: 6px;
+  }
+
+  #keys .white {
+    height: clamp(108px,16vh,150px);
+  }
+
+  #keys button {
+    font-size: .75rem;
+    padding-bottom: 10px;
+    border-radius: 2px 2px 4px 4px;
+  }
+}
+
+@media (max-height: 750px) and (min-width: 581px) {
+  #keys .white {
+    height: 121px;
+  }
+}

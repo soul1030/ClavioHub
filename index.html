@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>ClavioHub | ホーム</title>
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/shared/dictionary.css">
+<link rel="stylesheet" href="css/home.css">
+<script defer src="js/common.js"></script>
+<script defer src="js/shared/music.js"></script>
+<script defer src="js/shared/dictionary.js"></script>
+<script defer src="js/shared/settings.js"></script>
+<script defer src="js/home.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" id="goHome" href="index.html" aria-label="ClavioHub ホームに戻る" title="ホームに戻る"><img src="assets/logo.svg" alt="" width="36" height="36">ClavioHub</a>
+  <div class="controls" id="headerActions"></div>
+</div></header>
+<main class="wrap" id="home">
+  <div class="heading"><h1 tabindex="-1">練習メニュー</h1></div>
+  <section id="practiceMenu" aria-label="練習">
+    <div class="feature">
+        <svg class="pianoArt" viewBox="0 0 540 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="ivoryKey" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#d2cbf4"/>
+              <stop offset=".38" stop-color="#f5f3ff"/>
+              <stop offset="1" stop-color="#fff"/>
+            </linearGradient>
+            <linearGradient id="purpleKey" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#6d47d1"/>
+              <stop offset="1" stop-color="#a889ff"/>
+            </linearGradient>
+            <linearGradient id="onyxKey" x1="0" y1="0" x2="1" y2=".85">
+              <stop stop-color="#251f38"/>
+              <stop offset=".75" stop-color="#3c3456"/>
+              <stop offset="1" stop-color="#252039"/>
+            </linearGradient>
+            <linearGradient id="staffInk">
+              <stop stop-color="#7757be" stop-opacity="0"/>
+              <stop offset=".35" stop-color="#7757be" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#7757be" stop-opacity=".4"/>
+            </linearGradient>
+          </defs>
+          <circle cx="360" cy="178" r="196" fill="#ab8bf7" opacity=".38"/>
+          <circle cx="360" cy="178" r="162" fill="#9876ea" opacity=".27"/>
+          <g stroke="url(#staffInk)" fill="none" stroke-width="1.6">
+            <path transform="translate(0 0)" d="M-60 65 C80 -20 151 106 280 48 S456 -98 627 -5"/>
+            <path transform="translate(0 14)" d="M-60 65 C80 -20 151 106 280 48 S456 -98 627 -5"/>
+            <path transform="translate(0 28)" d="M-60 65 C80 -20 151 106 280 48 S456 -98 627 -5"/>
+            <path transform="translate(0 42)" d="M-60 65 C80 -20 151 106 280 48 S456 -98 627 -5"/>
+            <path transform="translate(0 56)" d="M-60 65 C80 -20 151 106 280 48 S456 -98 627 -5"/>
+          </g>
+          <g transform="translate(145 99) rotate(-12)" fill="#423064">
+            <ellipse rx="15" ry="10" transform="rotate(-17)"/>
+            <ellipse cx="60" cy="7" rx="15" ry="10" transform="rotate(-17 60 7)"/>
+            <path d="M10 0v-60l64 7V8h-5v-48l-54-6V0Z"/>
+          </g>
+          <g transform="translate(297 66) rotate(15)" fill="#7451c8">
+            <ellipse rx="14" ry="9" transform="rotate(-22)"/>
+            <path d="M9 0v-58h4c3 13 28 16 16 43 1-13-8-19-15-21V0Z"/>
+          </g>
+          <g transform="translate(47 150) rotate(13)" fill="#8d69de">
+            <ellipse rx="10" ry="7" transform="rotate(-20)"/>
+            <path d="M6 -1v-41h4V-1Z"/>
+          </g>
+          <g transform="matrix(1 -.385 .61 .82 52 231)">
+            <rect x="-22" y="-35" width="665" height="245" rx="14" fill="#56448a" opacity=".14" transform="translate(-4 14)"/>
+            <rect x="-18" y="-41" width="665" height="236" rx="12" fill="#262139"/>
+            <rect x="-24" y="-53" width="665" height="236" rx="12" fill="url(#onyxKey)"/>
+            <rect x="-9" y="-20" width="630" height="199" rx="6" fill="#18152e"/>
+            <rect x="0" y="-10" width="615" height="16" fill="#7356b4"/>
+            <rect x="0" width="37.6" height="174" rx="4" fill="url(#ivoryKey)"/>
+            <path d="M3 170h31" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+            <rect x="39" width="37.6" height="174" rx="4" fill="url(#ivoryKey)"/>
+            <path d="M42 170h31" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+            <rect x="78" width="37.6" height="174" rx="4" fill="url(#ivoryKey)"/>
+            <path d="M81 170h31" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+            <rect x="117" width="37.6" height="174" rx="4" fill="url(#ivoryKey)"/>
+            <path d="M120 170h31" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+            <rect x="156" width="37.6" height="174" rx="4" fill="url(#ivoryKey)"/>
+            <path d="M159 170h31" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+            <rect x="195" width="37.6" height="174" rx="4" fill="url(#ivoryKey)"/>
+            <path d="M198 170h31" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+            <rect x="234" width="37.6" height="174" rx="4" fill="url(#purpleKey)"/>
+            <path d="M237 170h31" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+            <rect x="273" width="37.6" height="174" rx="4" fill="url(#ivoryKey)"/>
+            <path d="M276 170h31" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+            <rect x="312" width="37.6" height="174" rx="4" fill="url(#ivoryKey)"/>
+            <path d="M315 170h31" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+            <rect x="351" width="37.6" height="174" rx="4" fill="url(#ivoryKey)"/>
+            <path d="M354 170h31" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+            <rect x="390" width="37.6" height="174" rx="4" fill="url(#ivoryKey)"/>
+            <path d="M393 170h31" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+            <rect x="429" width="37.6" height="174" rx="4" fill="url(#ivoryKey)"/>
+            <path d="M432 170h31" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+            <rect x="468" width="37.6" height="174" rx="4" fill="url(#ivoryKey)"/>
+            <path d="M471 170h31" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+            <rect x="507" width="37.6" height="174" rx="4" fill="url(#ivoryKey)"/>
+            <path d="M510 170h31" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+            <rect x="546" width="37.6" height="174" rx="4" fill="url(#ivoryKey)"/>
+            <path d="M549 170h31" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+            <rect x="29" y="3" width="24" height="105" rx="4" fill="#35296f" opacity=".24"/>
+            <rect x="26" y="-3" width="24" height="107" rx="4" fill="#18152c"/>
+            <rect x="23" y="-10" width="24" height="103" rx="3" fill="url(#onyxKey)"/>
+            <path d="M25 89h19" stroke="#6e6488" stroke-width="1.4"/>
+            <rect x="68" y="3" width="24" height="105" rx="4" fill="#35296f" opacity=".24"/>
+            <rect x="65" y="-3" width="24" height="107" rx="4" fill="#18152c"/>
+            <rect x="62" y="-10" width="24" height="103" rx="3" fill="url(#onyxKey)"/>
+            <path d="M64 89h19" stroke="#6e6488" stroke-width="1.4"/>
+            <rect x="146" y="3" width="24" height="105" rx="4" fill="#35296f" opacity=".24"/>
+            <rect x="143" y="-3" width="24" height="107" rx="4" fill="#18152c"/>
+            <rect x="140" y="-10" width="24" height="103" rx="3" fill="url(#onyxKey)"/>
+            <path d="M142 89h19" stroke="#6e6488" stroke-width="1.4"/>
+            <rect x="185" y="3" width="24" height="105" rx="4" fill="#35296f" opacity=".24"/>
+            <rect x="182" y="-3" width="24" height="107" rx="4" fill="#18152c"/>
+            <rect x="179" y="-10" width="24" height="103" rx="3" fill="url(#onyxKey)"/>
+            <path d="M181 89h19" stroke="#6e6488" stroke-width="1.4"/>
+            <rect x="224" y="3" width="24" height="105" rx="4" fill="#35296f" opacity=".24"/>
+            <rect x="221" y="-3" width="24" height="107" rx="4" fill="#18152c"/>
+            <rect x="218" y="-10" width="24" height="103" rx="3" fill="url(#onyxKey)"/>
+            <path d="M220 89h19" stroke="#6e6488" stroke-width="1.4"/>
+            <rect x="302" y="3" width="24" height="105" rx="4" fill="#35296f" opacity=".24"/>
+            <rect x="299" y="-3" width="24" height="107" rx="4" fill="#18152c"/>
+            <rect x="296" y="-10" width="24" height="103" rx="3" fill="url(#onyxKey)"/>
+            <path d="M298 89h19" stroke="#6e6488" stroke-width="1.4"/>
+            <rect x="341" y="3" width="24" height="105" rx="4" fill="#35296f" opacity=".24"/>
+            <rect x="338" y="-3" width="24" height="107" rx="4" fill="#18152c"/>
+            <rect x="335" y="-10" width="24" height="103" rx="3" fill="url(#onyxKey)"/>
+            <path d="M337 89h19" stroke="#6e6488" stroke-width="1.4"/>
+            <rect x="419" y="3" width="24" height="105" rx="4" fill="#35296f" opacity=".24"/>
+            <rect x="416" y="-3" width="24" height="107" rx="4" fill="#18152c"/>
+            <rect x="413" y="-10" width="24" height="103" rx="3" fill="url(#onyxKey)"/>
+            <path d="M415 89h19" stroke="#6e6488" stroke-width="1.4"/>
+            <rect x="458" y="3" width="24" height="105" rx="4" fill="#35296f" opacity=".24"/>
+            <rect x="455" y="-3" width="24" height="107" rx="4" fill="#18152c"/>
+            <rect x="452" y="-10" width="24" height="103" rx="3" fill="url(#onyxKey)"/>
+            <path d="M454 89h19" stroke="#6e6488" stroke-width="1.4"/>
+            <rect x="497" y="3" width="24" height="105" rx="4" fill="#35296f" opacity=".24"/>
+            <rect x="494" y="-3" width="24" height="107" rx="4" fill="#18152c"/>
+            <rect x="491" y="-10" width="24" height="103" rx="3" fill="url(#onyxKey)"/>
+            <path d="M493 89h19" stroke="#6e6488" stroke-width="1.4"/>
+            <rect x="575" y="3" width="24" height="105" rx="4" fill="#35296f" opacity=".24"/>
+            <rect x="572" y="-3" width="24" height="107" rx="4" fill="#18152c"/>
+            <rect x="569" y="-10" width="24" height="103" rx="3" fill="url(#onyxKey)"/>
+            <path d="M571 89h19" stroke="#6e6488" stroke-width="1.4"/>
+            <path d="M-8 -21H610" stroke="#71658e" stroke-width="2"/>
+            <circle cx="7" cy="-37" r="4.5" fill="#86e7cc"/>
+            <circle cx="25" cy="-37" r="4.5" fill="#9a89c3"/>
+            <rect x="63" y="-40" width="72" height="5" rx="2.5" fill="#1b172b"/>
+            <rect x="84" y="-44" width="14" height="13" rx="3" fill="#b8a8ef"/>
+          </g>
+        </svg>
+        <div class="featureText">
+          <h2>読譜練習</h2>
+          <p>一音ずつ、または<br>4音・8音のフレーズで練習。</p>
+          <div class="featureActions">
+            <a id="start" class="start" href="scale.html"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 3.5q0-2 1.8-1L15 8q1.7 1 0 2l-9.2 5.5q-1.8 1-1.8-1Z"/></svg><span id="startLabel">練習を始める</span></a>
+            <button id="homeSettings"><i data-icon="sliders"></i>出題設定</button>
+          </div>
+        </div>
+    </div>
+    <div class="feature concert">
+      <img class="pianoArt" src="assets/songbook.svg" alt="">
+      <div class="featureText">
+        <h2>演奏</h2>
+        <p>楽譜を見ながら、<br>ピアノで好きな曲を弾こう。</p>
+        <div class="featureActions">
+          <a id="songs" class="start" href="play.html"><i data-icon="play"></i>楽曲を選ぶ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="toolMenu" aria-labelledby="toolTitle">
+    <h2 id="toolTitle">練習ツール</h2>
+    <div id="toolLinks">
+      <a class="toolLink" data-page="metronome" href="metronome.html">
+        <span class="toolIcon"><i data-icon="metronome"></i></span>
+        <span class="toolText"><strong>メトロノーム</strong><span>テンポと拍子を選んで練習</span></span>
+      </a>
+      <a class="toolLink" data-page="piano" href="piano.html">
+        <span class="toolIcon"><i data-icon="piano"></i></span>
+        <span class="toolText"><strong>自由演奏</strong><span>画面の鍵盤を弾いて、音と楽譜を確認</span></span>
+      </a>
+      <a class="toolLink" data-page="pitch" href="pitch.html">
+        <span class="toolIcon"><i data-icon="mic"></i></span>
+        <span class="toolText"><strong>音名チェック</strong><span>マイクで拾った音を音名と楽譜で表示</span></span>
+      </a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

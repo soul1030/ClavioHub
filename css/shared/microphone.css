@@ -1,0 +1,338 @@
+/* マイク操作と入力レベル（読譜練習・音名チェック） */
+
+.tools,
+.micActions,
+.detector,
+.input {
+  display: flex;
+  align-items: center;
+}
+
+.tools {
+  justify-content: space-between;
+  padding: 26px 0;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.micActions {
+  gap: 8px;
+}
+
+#micSettings {
+  min-height: 46px;
+  padding-inline: 14px;
+}
+
+#micSettings[aria-expanded="true"] {
+  color: var(--violet-deep);
+  border-color: var(--violet);
+  background: #eeeaff;
+}
+
+#micOptions, #micCalibration {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 18px;
+  padding: 20px 24px;
+}
+
+#micCalibration {
+  display: grid;
+  gap: 8px;
+  padding-block: 12px;
+  color: var(--violet-deep);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+#micProgress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--violet);
+}
+
+/* 測定中は楽譜の通常の演奏案内だけを隠し、ヒントや判定結果は残す。 */
+#scale:has(#micCalibration:not([hidden])) .sheet[data-state=""] #feedback {
+  visibility: hidden;
+}
+
+#micOptions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  position: relative;
+  gap: 24px;
+  padding-right: 60px;
+}
+
+.micAmbient {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+
+.micSettingRow, .micRange {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.micSettingRow {
+  min-height: 30px;
+  font-size: .97rem;
+  font-weight: 650;
+}
+
+#micPercent {
+  font-variant-numeric: tabular-nums;
+  color: var(--violet-deep);
+}
+
+.micRange, #micOptions p {
+  font-size: .85rem;
+  color: var(--dim);
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+#micOptions input, #micOptions label {
+  cursor: pointer;
+}
+
+#micSensitivity {
+  accent-color: var(--violet);
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+}
+
+#micOptions input:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
+}
+
+.micRange input:focus-visible+span {
+  outline: none;
+}
+
+#micAuto {
+  appearance: none;
+  flex: none;
+  width: 40px;
+  height: 23px;
+  border-radius: 20px;
+  background: #76758d;
+  margin: 0;
+  padding: 3px;
+}
+
+#micAuto::before {
+  content: "";
+  display: block;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+#micAuto:checked {
+  background: var(--violet);
+}
+
+#micAuto:checked::before {
+  transform: translateX(17px);
+}
+
+#micRecalibrate {
+  margin-top: 10px;
+  color: var(--violet-deep);
+  font-size: .87rem;
+}
+
+#micRecalibrate:disabled {
+  cursor: not-allowed;
+  background: var(--mild);
+  border-color: var(--line);
+  color: var(--dim);
+  opacity: 1;
+}
+
+#micClose {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  width: 40px;
+  padding: 0;
+  color: var(--dim);
+}
+
+#mic {
+  min-width: 182px;
+}
+
+#mic.live {
+  background: #eeeaff;
+  color: var(--violet-deep);
+  box-shadow: inset 0 0 0 1px #b3a7e8;
+}
+
+.detector {
+  gap: 22px;
+  margin-right: auto;
+}
+
+#meter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+}
+
+#meter span {
+  background: #7c7a98;
+  width: 3px;
+  border-radius: 4px;
+  height: 5px;
+  transition: height .09s;
+}
+
+#meter.live span {
+  background: var(--violet);
+}
+
+.input {
+  white-space: nowrap;
+  color: var(--dim);
+  gap: 14px;
+  font-size: .91rem;
+}
+
+.input strong {
+  font-size: 1.09rem;
+  color: var(--ink);
+}
+
+@media (max-width: 940px) {
+  .tools {
+    gap: 14px;
+  }
+
+  #meter span:nth-child(n+12) {
+    display: none;
+  }
+
+  .detector {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 810px) {
+  #micSettings {
+    min-height: 44px;
+    width: 42px;
+    padding: 0;
+  }
+
+  #micSettings span {
+    display: none;
+  }
+}
+
+@media (max-width: 690px) {
+  #micOptions {
+    grid-template-columns: minmax(0,1fr);
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .micAmbient {
+    padding: 12px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .micSensitivity .micSettingRow {
+    padding-right: 44px;
+  }
+
+  #micCalibration {
+    padding-inline: 14px;
+  }
+
+  #scale #meter {
+    display: none;
+  }
+}
+
+@media (max-width: 580px) {
+  .tools {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    padding: 18px 0;
+    gap: 6px;
+  }
+
+  .micActions {
+    gap: 5px;
+  }
+
+  #micSettings {
+    width: 38px;
+  }
+
+  #mic {
+    padding: 0 11px;
+    font-size: .9rem;
+    min-width: 0;
+    min-height: 44px;
+  }
+
+  .detector {
+    margin: auto;
+  }
+
+  .input {
+    font-size: .8rem;
+    gap: 6px;
+  }
+
+  .input strong {
+    font-size: .95rem;
+  }
+
+  #meter {
+    display: none;
+  }
+}
+
+@media (max-width: 415px) {
+  #mic {
+    font-size: .83rem;
+    padding: 0 9px;
+  }
+
+  .tools {
+    gap: 5px;
+  }
+
+  .input {
+    flex-direction: column;
+    gap: 1px;
+  }
+}
+
+@media (max-width: 355px) {
+  #scale #mic i {
+    display: none;
+  }
+}
+
+@media (max-height: 750px) and (min-width: 581px) {
+  .tools {
+    padding: 17px 0;
+  }
+}

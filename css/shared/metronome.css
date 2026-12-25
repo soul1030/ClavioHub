@@ -1,0 +1,87 @@
+/* Shared transport and tempo controls */
+#metronome {
+  --metro-soft: #ede8ff;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.metroDock { position: relative; width: max-content; max-width: 100%; }
+.metroBar, #metroOpen, .metroDots, .metroTempo, .metroLimits, .meterLine, .volumeLine, .accentLabel {
+  display: flex; align-items: center;
+}
+.metroBar {
+  background: var(--paper);
+  padding: 3px;
+  border-radius: 14px;
+  border: 1px solid var(--control-line);
+  box-shadow: 0 3px 8px #30237408;
+}
+.metroBar #metroToggle { width: 38px; min-height: 38px; padding: 0; border-radius: 10px; }
+.metroBar #metroToggle svg { width: 17px; height: 17px; }
+#metroToggle[aria-pressed=true] { background: #34285c; }
+#metroOpen { min-height: 38px; padding: 0 8px 0 11px; font-weight: 650; gap: 9px; }
+#metroOpen [data-icon=metronome] { color: var(--violet-deep); }
+#metroOpen [data-icon=down] svg { width: 15px; }
+#metroOpen[aria-expanded=true] [data-icon=down] { transform: rotate(180deg); }
+.metroDots { gap: 4px; }
+.metroDots b {
+  background: #e2def4;
+  box-shadow: inset 0 0 0 1px #82799f;
+  display: block; height: 8px; width: 8px; border-radius: 100%;
+  transition: background-color 45ms;
+}
+.metroDots .accent { background: #947ecb; box-shadow: inset 0 0 0 1px #7561ac; }
+.metroDots.six b:nth-child(4) { margin-left: .4em; }
+.metroDots .now { background: #4b28bf; box-shadow: 0 0 0 3px #6446cb38; }
+.metroDots .accent.now { background: #c74b13; box-shadow: 0 0 0 3px #f288384d; }
+.metroDock #metroDetails {
+  position: absolute; z-index: 4; top: calc(100% + 6px); right: 0;
+  width: min(340px,90vw); background: var(--paper); border-radius: 18px;
+  border: 1px solid var(--control-line); padding: 18px;
+  max-height: min(65svh, 420px); overflow-y: auto;
+  box-shadow: 0 18px 48px #33296922,0 3px 10px #33296911;
+}
+#metroDetails { display: grid; gap: 15px; }
+.metroTempo { justify-content: space-between; }
+.metroTempo button { width: 42px; height: 42px; font-size: 1.3rem; color: var(--violet-deep); }
+.tempoLabel {
+  display: grid; place-items: center; font-size: .74rem; color: var(--dim);
+  font-weight: 600; letter-spacing: .05em;
+}
+.tempoNumber {
+  font: 680 2.6rem/1.12 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -.04em; font-variant-numeric: tabular-nums;
+  color: var(--ink); appearance: textfield; -moz-appearance: textfield;
+  border: 0; background: none; text-align: center; padding: 0;
+  width: 2.1em; min-width: 0; border-radius: 12px;
+}
+.tempoNumber::-webkit-inner-spin-button, .tempoNumber::-webkit-outer-spin-button {
+  -webkit-appearance: none; margin: 0;
+}
+#metronome input:focus-visible { outline: 2px solid var(--violet); outline-offset: 1px; }
+.metroDisplay { display: grid; gap: 5px; }
+.metroLimits { justify-content: space-between; font-size: .76rem; color: var(--dim); margin-top: -7px; }
+#metronome input { accent-color: var(--violet); }
+#metronome input[type=range] { width: 100%; min-width: 0; margin: 0; height: 26px; cursor: pointer; }
+.metroParameters { display: grid; gap: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+.meterLine, .volumeLine { gap: 14px; font-weight: 600; font-size: .9rem; white-space: nowrap; }
+#metroMeter { appearance: auto; width: auto; min-width: 75px; height: 39px; padding: 0 10px; }
+.accentLabel { margin-left: auto; gap: 6px; cursor: pointer; }
+#metroAccent { width: 17px; height: 17px; margin: 0; }
+#metroLevel { min-width: 3.3em; text-align: right; color: var(--dim); }
+#metroTap { touch-action: manipulation; color: var(--violet-deep); background: var(--metro-soft); border-color: #9181c7; }
+#metroTap:active { background: #dcd0ff; }
+#metroError { color: #982d44; line-height: 1.5; font-size: .82rem; padding: 6px; }
+.metroDock #metroError { position: absolute; right: 0; z-index: 3; width: 240px; background: #fff2f3; }
+@media (max-width: 580px) {
+  #metroOpen { font-size: .8rem; gap: 6px; padding: 0 5px; }
+  #metroOpen [data-icon=metronome] { display: none; }
+  .metroBar .metroDots { gap: 3px; }
+  .metroBar .metroDots b { width: 7px; height: 7px; }
+}
+@media (max-width: 380px) {
+  .meterLine, .volumeLine { font-size: .82rem; gap: 8px; }
+  .metroBar .metroDots b { width: 6px; height: 6px; }
+  .metroDock .metroBar #metroToggle { width: 33px; }
+  #metroOpen [data-icon=down] { display: none; }
+  #metroOpen { gap: 4px; font-size: .77rem; }
+}

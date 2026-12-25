@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>ClavioHub | 自由演奏</title>
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/shared/dictionary.css">
+<link rel="stylesheet" href="css/shared/keyboard.css">
+<link rel="stylesheet" href="css/shared/note-panel.css">
+<link rel="stylesheet" href="css/shared/metronome.css">
+<link rel="stylesheet" href="css/piano.css">
+<script defer src="js/common.js"></script>
+<script defer src="js/shared/music.js"></script>
+<script defer src="js/shared/dictionary.js"></script>
+<script defer src="js/shared/audio.js"></script>
+<script defer src="js/shared/metronome.js"></script>
+<script defer src="js/shared/keyboard.js"></script>
+<script defer src="js/shared/note-panel.js"></script>
+<script defer src="js/piano.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" id="goHome" href="index.html" aria-label="ClavioHub ホームに戻る" title="ホームに戻る"><img src="assets/logo.svg" alt="" width="36" height="36">ClavioHub</a>
+  <div class="controls" id="headerActions"></div>
+</div></header>
+<main class="wrap" id="piano">
+  <div class="heading">
+    <h1>自由演奏</h1>
+    <div class="select" id="octaveSelect"><select id="octave" aria-label="鍵盤の音域">
+       <option value="2">C2 〜 C4</option><option value="3" selected>C3 〜 C5</option><option value="4">C4 〜 C6</option>
+    </select><i data-icon="down"></i></div>
+  </div>
+  <section id="metronome" aria-label="メトロノーム"></section>
+  <section class="notePanel" aria-label="音名と五線譜">
+    <div class="noteResult" aria-live="polite">
+      <p id="notePrompt">鍵盤を押してください</p><strong id="noteName"></strong><span id="noteOctave"></span>
+    </div>
+    <svg id="noteStaff" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+  </section>
+  <div id="toolControls">
+    <div id="notice" role="alert" hidden></div>
+    <section id="keyboard" aria-label="画面のピアノ鍵盤"><div id="keys"></div></section>
+  </div>
+  <p class="footnote" id="pianoTip"><i data-icon="info"></i>紫の点が中央のド（C4）です。上のメニューで音域を変えられます。</p>
+</main>
+</body>
+</html>

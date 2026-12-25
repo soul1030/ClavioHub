@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>ClavioHub | 読譜練習</title>
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/shared/dictionary.css">
+<link rel="stylesheet" href="css/shared/keyboard.css">
+<link rel="stylesheet" href="css/shared/microphone.css">
+<link rel="stylesheet" href="css/shared/metronome.css">
+<link rel="stylesheet" href="css/scale.css">
+<script defer src="js/common.js"></script>
+<script defer src="js/shared/music.js"></script>
+<script defer src="js/shared/dictionary.js"></script>
+<script defer src="js/shared/settings.js"></script>
+<script defer src="js/shared/audio.js"></script>
+<script defer src="js/shared/metronome.js"></script>
+<script defer src="js/shared/pitch-tracker.js"></script>
+<script defer src="js/shared/microphone.js"></script>
+<script defer src="js/shared/keyboard.js"></script>
+<script defer src="js/shared/reading-vexflow.js"></script>
+<script defer src="js/scale.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" id="goHome" href="index.html" aria-label="ClavioHub ホームに戻る" title="ホームに戻る"><img src="assets/logo.svg" alt="" width="36" height="36">ClavioHub</a>
+  <div class="controls" id="headerActions">
+    <button id="settings" class="outline" aria-label="出題設定" title="出題設定"><i data-icon="sliders"></i><span>出題設定</span></button>
+  </div>
+</div></header>
+<main class="wrap" id="scale">
+  <div class="heading"><h1 tabindex="-1">読譜練習</h1>
+    <div class="stats">
+      <div><i data-icon="check"></i>正解数<b id="correct">0</b></div>
+      <div><i data-icon="fire"></i>連続正解<b id="streak">0</b></div>
+      <button id="reset" title="記録をリセット" aria-label="記録をリセット"><i data-icon="reset"></i></button>
+    </div>
+  </div>
+  <div class="practiceStrip">
+    <div id="phraseSize" role="group" aria-label="一度に表示する音の数">
+      <button id="size1" aria-pressed="true">単音</button>
+      <button id="size4" aria-pressed="false">4音</button>
+      <button id="size8" aria-pressed="false">8音</button>
+    </div>
+    <section id="metronome" aria-label="メトロノーム"></section>
+  </div>
+  <section class="sheet" aria-label="出題中の楽譜">
+    <div class="topline">
+      <div class="badges"><span id="clef"></span><span id="signature"></span><span id="accidentals"></span></div>
+      <div class="phraseActions">
+        <button id="retry" hidden aria-label="同じフレーズを最初から弾く"><i data-icon="reset"></i><span>弾き直す</span></button>
+        <button id="skip"><span id="skipText">スキップ</span><i data-icon="skip"></i></button>
+      </div>
+    </div>
+    <div class="score">
+      <div id="vexStaff" class="readingStaff" role="img" aria-label="練習する音符"></div>
+      <div id="scoreError" role="alert" hidden>
+        楽譜を表示できませんでした。
+        <button id="retryScore" class="outline" type="button">再読み込み</button>
+      </div>
+    </div>
+    <div id="progress" hidden></div>
+    <div class="bottomline">
+      <button id="sample" title="お手本を聴く"><i data-icon="sound"></i>お手本</button>
+      <div id="feedback" aria-live="polite">楽譜の音を弾いてください</div>
+      <button id="hint" aria-pressed="false"><i data-icon="bulb"></i>ヒント</button>
+    </div>
+    <div id="phraseEnd" hidden>
+      <span id="finished" role="status">最後まで弾けました</span>
+      <button id="repeatPhrase" class="outline"><i data-icon="reset"></i>もう一度</button>
+      <button id="newPhrase" class="primary">次のフレーズ<i data-icon="skip"></i></button>
+    </div>
+  </section>
+  <div id="readingControls">
+  <div class="tools" id="micPanel">
+    <div class="micActions">
+      <button id="mic" class="primary"><i data-icon="mic"></i><span>マイクを開始</span></button>
+      <button id="micSettings" class="outline" aria-label="マイク設定" title="マイク設定" aria-expanded="false" aria-controls="micOptions"><i data-icon="sliders"></i><span>マイク設定</span></button>
+    </div>
+    <div class="detector">
+      <div id="meter" aria-hidden="true"></div>
+      <div class="input">入力音 <strong id="heard">—</strong></div>
+    </div>
+    <label class="toggle" id="keysSwitch"><i data-icon="piano"></i>鍵盤を表示<input id="showKeys" type="checkbox" role="switch" checked><span></span></label>
+  </div>
+  <div id="micCalibration" role="status" hidden>
+    <span>環境音を測定中です。約2秒間、演奏をお待ちください。</span>
+    <progress id="micProgress" aria-label="環境音の測定状況" max="2000" value="0"></progress>
+  </div>
+  <section id="micOptions" aria-label="マイク設定" hidden></section>
+  <div id="notice" role="alert" hidden></div>
+  <section id="keyboard" aria-label="画面のピアノ鍵盤"><div id="keys"></div></section>
+  <p class="footnote" id="micTip"><i data-icon="info"></i><span id="tip">マイクを開始するか、画面の鍵盤をタップして練習できます。</span></p>
+  </div>
+</main>
+<dialog id="resetBox" aria-labelledby="confirm">
+  <h2 id="confirm">記録をリセットしますか？</h2><p>正解数と連続正解が 0 に戻ります。出題設定は残ります。</p>
+  <div class="actions"><button class="close">キャンセル</button><button class="primary" id="clear">リセット</button></div>
+</dialog>
+</body>
+</html>

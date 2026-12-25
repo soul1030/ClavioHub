@@ -1,0 +1,90 @@
+/* 音名と五線譜の表示（自由演奏・音名チェック） */
+
+.notePanel {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+  color: #201e33;
+  border-radius: 22px;
+  min-height: 300px;
+  padding: 20px 4%;
+  gap: 25px;
+}
+
+.noteResult {
+  text-align: center;
+  min-width: 200px;
+}
+
+#notePrompt {
+  font-size: 1rem;
+  color: var(--dim);
+}
+
+#noteName {
+  font-size: 3.3rem;
+  font-weight: 700;
+  display: block;
+  min-height: 1.5em;
+  line-height: 1.5;
+  color: var(--violet-deep);
+}
+
+#noteOctave {
+  min-height: 1.5em;
+  display: block;
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+#noteStaff {
+  width: 54%;
+  height: auto;
+  max-height: 310px;
+  fill: currentColor;
+}
+
+@media (max-width: 760px) {
+  .notePanel {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 580px) {
+  .notePanel {
+    flex-direction: column;
+    gap: 8px;
+    padding: 19px 15px 5px;
+    border-radius: 16px;
+  }
+
+  #notePrompt {
+    font-size: .94rem;
+    margin-bottom: 5px;
+  }
+
+  #noteName,
+  #noteOctave {
+    display: inline-block;
+    vertical-align: middle;
+    min-height: 0;
+    line-height: 1.25;
+  }
+
+  #noteName {
+    font-size: 2rem;
+  }
+
+  #noteOctave:not(:empty) {
+    font-size: 1.12rem;
+    margin-left: 12px;
+  }
+
+  #noteStaff {
+    width: min(100%,355px);
+    height: 195px;
+  }
+}

@@ -1,0 +1,18 @@
+/* 自由演奏の音域選択と鍵盤配置 */
+
+#toolControls>#keyboard,
+#toolControls>#notice:first-child:not([hidden]) {
+  margin-top: 25px;
+}
+
+#octaveSelect select {
+  font-size: .94rem;
+  height: 42px;
+}
+
+@media (max-width: 580px) {
+  #octaveSelect select {
+    font-size: .85rem;
+  }
+}
+#piano #metronome { margin: 0 0 16px auto; }

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 310">
+  <defs>
+    <linearGradient id="left"><stop stop-color="#fff"/><stop offset=".78" stop-color="#f5faff"/><stop offset="1" stop-color="#d7dff6"/></linearGradient>
+    <linearGradient id="right"><stop stop-color="#dfe6ff"/><stop offset=".17" stop-color="#fff"/><stop offset="1" stop-color="#f2f7ff"/></linearGradient>
+    <g id="staff" fill="none" stroke="#8178ad" stroke-width="1.6">
+      <path d="M0 0h94M0 7h94M0 14h94M0 21h94M0 28h94"/>
+    </g>
+    <g id="note" fill="#493878"><ellipse rx="5.1" ry="3.6" transform="rotate(-22)"/><path d="M3.2-1h1.5v-23H3.2z"/></g>
+  </defs>
+  <circle cx="194" cy="195" r="152" fill="#89bfed" opacity=".25"/>
+  <circle cx="194" cy="195" r="123" fill="#78a7e3" opacity=".22"/>
+  <path d="M169 210h19v106h-19" fill="#383556"/>
+  <path d="M175 210h6v106h-6" fill="#665d90"/>
+  <g transform="rotate(10 180 155)">
+    <rect x="38" y="82" width="275" height="171" rx="9" fill="#342e54"/>
+    <path fill="#8e83be" d="M47 83h259v158Q237 227 175 249Q125 231 47 241Z"/>
+    <path fill="url(#left)" d="M51 75Q116 63 176 86V241Q121 221 51 233Z"/>
+    <path fill="url(#right)" d="M176 86Q236 63 302 75V233Q230 220 176 241Z"/>
+    <g transform="matrix(1 .06 0 1 66 115)">
+      <path d="M28-20h40" stroke="#6651a3" stroke-width="4" stroke-linecap="round"/>
+      <use href="#staff"/><use href="#staff" y="59"/>
+      <use href="#note" x="10" y="28"/><use href="#note" x="32" y="21"/><use href="#note" x="55" y="17.5"/><use href="#note" x="78" y="10.5"/>
+      <path stroke="#493878" d="M36-2l23-4" stroke-width="4"/>
+      <use href="#note" x="10" y="80"/><use href="#note" x="33" y="83.5"/><use href="#note" x="55" y="73"/><use href="#note" x="80" y="69.5"/>
+    </g>
+    <g transform="matrix(1 -.06 0 1 193 121)">
+      <use href="#staff"/><use href="#staff" y="59"/>
+      <use href="#note" x="12" y="14"/><use href="#note" x="35" y="24.5"/><use href="#note" x="61" y="21"/><use href="#note" x="83" y="28"/>
+      <use href="#note" x="11" y="73"/><use href="#note" x="34" y="69.5"/><use href="#note" x="56" y="76.5"/><use href="#note" x="79" y="80"/>
+      <path stroke="#493878" d="M15 51l23-4" stroke-width="4"/>
+    </g>
+    <rect x="27" y="239" width="297" height="16" rx="7" fill="#585283"/>
+    <rect x="32" y="249" width="287" height="10" rx="5" fill="#2d274a"/>
+  </g>
+  <g transform="translate(100 53) rotate(-12)" fill="#7558d1">
+    <ellipse rx="11" ry="7.5" transform="rotate(-18)"/><path d="M7 0v-41h4c0 11 20 12 13 30-1-9-9-13-13-13V0Z"/>
+  </g>
+  <path d="m236 26 5 13 12 4-12 5-5 13-5-13-12-5 12-4Z" fill="#fff"/>
+</svg>

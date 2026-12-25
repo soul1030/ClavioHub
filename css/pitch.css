@@ -1,0 +1,30 @@
+/* 音名チェックのマイク配置 */
+
+#toolControls .tools {
+  justify-content: center;
+}
+
+#toolControls .detector {
+  margin: 0;
+}
+
+@media (max-width: 580px) {
+  #toolControls .tools {
+    display: flex;
+    gap: 12px;
+  }
+
+  #toolControls #meter {
+    display: flex;
+  }
+
+  #toolControls #meter span:nth-child(n+8) {
+    display: none;
+  }
+}
+
+@media (max-width: 355px) {
+  #toolControls .tools {
+    gap: 10px;
+  }
+}

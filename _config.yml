@@ -1,0 +1,9 @@
+# GitHub Pages にはアプリのファイルだけを配信する
+title: ClavioHub
+exclude:
+  - README.md
+  - tests
+  - server
+  - assets/hanon
+  - assets/scores
+  - node_modules

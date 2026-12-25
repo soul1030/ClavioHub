@@ -1,0 +1,25 @@
+# 端末専用の設定と秘密鍵
+.tls/
+/server/
+*.pem
+*.key
+*.p12
+*.pfx
+.env*
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+dist/
+
+# 公開対象外の資料と未使用イラスト
+/assets/hanon/
+/assets/scores/
+/assets/frog.svg
+/assets/import.svg
+/assets/mary.svg
+/assets/star.svg
+/assets/joy.svg
+/assets/piano.svg
